@@ -353,6 +353,24 @@ PyObject* K_CONVERTER::convertFile2Arrays(PyObject* self, PyObject* args)
     et.resize(et[0].size()); // TODO hack tmp
     for (size_t i = 1; i < et.size(); i++) et[i].push_back(et[0][i]);
   }
+  else if (K_STRING::cmp(fileFmt, "bin_shp") == 0)
+  {
+    // Binary ESRI shapefile read (GIS)
+    ret = K_IO::GenIO::getInstance()->shpread(fileName, varString, field, 
+                                              im, jm, km, 
+                                              ufield, c, et[0], zoneNames);
+    et.resize(et[0].size()); // TODO hack tmp
+    for (size_t i = 1; i < et.size(); i++) et[i].push_back(et[0][i]);
+  }
+  else if (K_STRING::cmp(fileFmt, "fmt_i2s") == 0)
+  {
+    // Formatted i2s/i3s read (BlueKenue / Telemac polylines)
+    ret = K_IO::GenIO::getInstance()->i2sread(fileName, varString, field, 
+                                              im, jm, km, 
+                                              ufield, c, et[0], zoneNames);
+    et.resize(et[0].size()); // TODO hack tmp
+    for (size_t i = 1; i < et.size(); i++) et[i].push_back(et[0][i]);
+  }
   else if (K_STRING::cmp(fileFmt, "bin_arc") == 0)
   {
     // Binary archive read (Cedre output)
@@ -965,6 +983,13 @@ PyObject* K_CONVERTER::convertArrays2File(PyObject* self, PyObject* args)
       fieldc, fieldu, connectu, eltIds,
       zoneNames, BCFacesO);
   }
+  else if (K_STRING::cmp(fileFmt, "bin_shp") == 0 ||
+           K_STRING::cmp(fileFmt, "fmt_i2s") == 0)
+  {
+    PyErr_SetString(PyExc_TypeError,
+                    "convertArrays2File: bin_shp and fmt_i2s are read-only formats.");
+    return NULL;
+  }
   else
   {
     PyErr_SetString(PyExc_TypeError,
@@ -1022,6 +1047,8 @@ E_Int K_CONVERTER::checkRecognisedFormat(char* fileFmt)
       K_STRING::cmp(fileFmt, "bin_3ds") == 0 ||
       K_STRING::cmp(fileFmt, "bin_ply") == 0 ||
       K_STRING::cmp(fileFmt, "fmt_cedre") == 0 ||
+      K_STRING::cmp(fileFmt, "bin_shp") == 0 ||
+      K_STRING::cmp(fileFmt, "fmt_i2s") == 0 ||
       K_STRING::cmp(fileFmt, "bin_arc") == 0 ||
       K_STRING::cmp(fileFmt, "fmt_su2") == 0 ||
       K_STRING::cmp(fileFmt, "fmt_foam") == 0)
