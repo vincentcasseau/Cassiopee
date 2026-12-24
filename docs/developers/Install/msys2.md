@@ -7,16 +7,16 @@ Download and install [MSYS2](https://www.msys2.org).
 In an MSYS2 UCRT64 terminal, first install the required build dependencies and Git
 ```sh
 pacman -S --noconfirm --needed \
-  ucrt64/mingw-w64-ucrt-x86_64-gcc \
-  ucrt64/mingw-w64-ucrt-x86_64-gcc-fortran \
-  ucrt64/mingw-w64-ucrt-x86_64-python \
-  ucrt64/mingw-w64-ucrt-x86_64-python-numpy \
-  ucrt64/mingw-w64-ucrt-x86_64-scons \
-  ucrt64/mingw-w64-ucrt-x86_64-python-pip \
-  ucrt64/mingw-w64-ucrt-x86_64-python-pip-tools \
-  ucrt64/mingw-w64-ucrt-x86_64-hdf5 \
-  ucrt64/mingw-w64-ucrt-x86_64-opencascade \
-  msys/git
+  ucrt64/mingw-w64-ucrt-x86_64-gcc \
+  ucrt64/mingw-w64-ucrt-x86_64-gcc-fortran \
+  ucrt64/mingw-w64-ucrt-x86_64-scons \
+  ucrt64/mingw-w64-ucrt-x86_64-python \
+  ucrt64/mingw-w64-ucrt-x86_64-python-pip \
+  ucrt64/mingw-w64-ucrt-x86_64-python-pip-tools \
+  ucrt64/mingw-w64-ucrt-x86_64-python-numpy \
+  ucrt64/mingw-w64-ucrt-x86_64-python-matplotlib \
+  ucrt64/mingw-w64-ucrt-x86_64-hdf5 \
+  ucrt64/mingw-w64-ucrt-x86_64-opencascade
 ```
 
 and clone the [Cassiopee GitHub repository](https://github.com/onera/Cassiopee/blob/dev/docs/developers/Git/cloningCassiopee.md).
