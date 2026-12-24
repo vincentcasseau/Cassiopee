@@ -44,7 +44,7 @@ source $CASSIOPEE/Cassiopee/Envs/sh_Cassiopee_r8
 cd $CASSIOPEE && ./install
 ```
 
-See also: [GitHub Actions workflow that tests this install](/.github/workflows/test-install-msys2.yml)
+See also: [GitHub Actions workflow that tests this install](/.github/workflows/test-install-msys2-system.yml)
 
 <br>
 
