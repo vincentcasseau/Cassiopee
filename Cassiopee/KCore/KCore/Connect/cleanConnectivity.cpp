@@ -16,14 +16,14 @@
     You should have received a copy of the GNU General Public License
     along with Cassiopee.  If not, see <http://www.gnu.org/licenses/>.
 */
-#include <string.h>
 #include "String/kstring.h"
 #include "Connect/connect.h"
 # include "Nuga/include/ArrayAccessor.h"
 #include "Nuga/include/merge.h"
 # include "Nuga/include/BbTree.h"
-#include <iostream>
 #include "Nuga/include/ngon_t.hxx"
+#include <string.h>
+#include <iostream>
 
 using namespace K_FLD;
 using namespace std;

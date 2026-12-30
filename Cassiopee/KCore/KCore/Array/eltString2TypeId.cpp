@@ -16,9 +16,9 @@
     You should have received a copy of the GNU General Public License
     along with Cassiopee.  If not, see <http://www.gnu.org/licenses/>.
 */
-#include <string.h>
 #include "Array/Array.h"
 #include "String/kstring.h"
+#include <string.h>
 
 //=====================================================================================
 // Analyse an element string of the type "TRI_6" and return "TRI", nvpe, loc and typeId

@@ -16,11 +16,11 @@
     You should have received a copy of the GNU General Public License
     along with Cassiopee.  If not, see <http://www.gnu.org/licenses/>.
 */
-# include <vector>
 # include "Interp/Interp.h"
 # include "Linear/linear.h"
 # include "Metric/metric.h"
 #include "String/kstring.h"
+# include <vector>
 using namespace std;
 using namespace K_FLD;
 using namespace K_ARRAY;

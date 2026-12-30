@@ -20,8 +20,8 @@
 
 #ifndef _KCORE_ARRAY_H_
 #define _KCORE_ARRAY_H_
-#include "Nuga/include/DynArray.h"
 #include "kPython.h"
+#include "Nuga/include/DynArray.h"
 #include "Def/DefTypes.h"
 #include "Def/DefCplusPlusConst.h"
 

@@ -19,6 +19,7 @@
 #ifndef _KCORE_H_
 #define _KCORE_H_
 
+#include "kPython.h"
 #include "Array/Array.h"
 #include "Def/DefTypes.h"
 #include "Def/DefFunction.h"
@@ -36,7 +37,6 @@
 #include "Math/math.h"
 #include "Nuga/include/KdTree.h"
 #include "parallel.h"
-#include "kPython.h"
 #include <vector>
 
 namespace K_KCORE

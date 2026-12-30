@@ -16,9 +16,9 @@
     You should have received a copy of the GNU General Public License
     along with Cassiopee.  If not, see <http://www.gnu.org/licenses/>.
 */
-# include "metric.h"
 # include "Array/Array.h"
-#include "Connect/connect.h"
+# include "Connect/connect.h"
+# include "metric.h"
 
 //=============================================================================
 // Calcul du volume de toutes les cellules et des surfaces des interfaces

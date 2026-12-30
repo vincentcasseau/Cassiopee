@@ -17,6 +17,7 @@
     along with Cassiopee.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+# include "kPython.h"
 # include "CompGeom/compGeom.h"
 # include "Connect/connect.h"
 # include <math.h>

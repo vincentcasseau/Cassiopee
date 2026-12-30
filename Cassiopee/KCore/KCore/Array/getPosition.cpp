@@ -16,9 +16,9 @@
     You should have received a copy of the GNU General Public License
     along with Cassiopee.  If not, see <http://www.gnu.org/licenses/>.
 */
-#include <string.h>
 #include "Array/Array.h"
 #include "String/kstring.h"
+#include <string.h>
 
 using namespace std;
 
