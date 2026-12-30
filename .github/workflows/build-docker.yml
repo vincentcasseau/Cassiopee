@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: [3.12, 3.13, 3.14]
-        int-size: ["int32", "int64"]
+        python-version: [3.14]
+        int-size: ["int64"]
 
     steps:
       - name: Checkout repository
@@ -52,4 +52,4 @@ jobs:
             INT_SIZE=${{ matrix.int-size }}
             INCLUDE_TESTS=1
           tags: |
-            cassiopee486/cassiopee:${{ github.ref_name }}-py${{ matrix.python-version }}-${{ matrix.int-size }}
+            hystrath/cassiopee:${{ github.ref_name }}-py${{ matrix.python-version }}-${{ matrix.int-size }}
