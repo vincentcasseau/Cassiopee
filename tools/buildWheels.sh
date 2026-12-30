@@ -143,10 +143,14 @@ buildPythonWheels() {
     "$python" -m pip install --upgrade pip
     "$python" -m pip install wheel auditwheel setuptools scons
 
-    if [[ "$py" == "cp38-cp38" ]]; then
-        "$python" -m pip install --only-binary=numpy "numpy>=1.23.3,<2"
+    if [ "$MANYLINUX_POLICY" = "manylinux2014" ]; then
+        if [[ "$py" == "cp38-cp38" ]]; then
+            "$python" -m pip install --only-binary=numpy "numpy>=1.23.3,<2"
+        else
+            "$python" -m pip install --only-binary=numpy "numpy>=2.0,<2.3"
+        fi
     else
-        "$python" -m pip install --only-binary=numpy "numpy>=2.0,<2.3"
+        "$python" -m pip install --only-binary=numpy "numpy>=2.0"
     fi
 
     MPICC=mpicc CFLAGS="-std=c99" \
