@@ -64,20 +64,10 @@ yum update -y && yum install -y \
     zlib-devel \
     xorg-x11-server-devel
 
-# Do not build manylinux2014 wheels for Modeler and OCC
-if [ "$MANYLINUX_POLICY" = "manylinux2014" ]; then
-    cd "$CASSIOPEE/Cassiopee"
-    sed -i 's/Modeler//g' MODULES
-    sed -i 's/OCC//g' MODULES
-else
-    yum install -y \
-        opencascade-devel \
-        opencascade-foundation \
-        opencascade-modeling \
-        opencascade-modeling \
-        opencascade-ocaf \
-        opencascade-draw
-fi
+# Do not build manylinux wheels for Modeler and OCC
+cd "$CASSIOPEE/Cassiopee"
+sed -i 's/Modeler//g' MODULES
+sed -i 's/OCC//g' MODULES
 
 
 # ---------------------------------------------------------------------------
